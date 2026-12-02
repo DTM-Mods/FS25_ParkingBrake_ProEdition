@@ -22,7 +22,7 @@ local function setupParkingBrakeIcon(display)
     end
 
     -- both textures are 36 x 40 px and drawn on top of each other;
-    -- the symbol centre is 18 px from the left and 15 px from the top
+    -- the symbol center is 18 px from the left and 15 px from the top
     local width, height = display:scalePixelValuesToScreenVector(36, 40)
     display.parkingBrakeSymbol:setDimension(width, height)
     display.parkingBrakeText:setDimension(width, height)
@@ -66,7 +66,7 @@ SpeedMeterDisplay.draw = Utils.overwrittenFunction(SpeedMeterDisplay.draw, funct
     superFunc(self)
     self.gearBarScaleWidth = gearBarScaleWidth
 
-    -- overlay positions are bottom left; line the symbol centre up with the gearbox icon centre
+    -- overlay positions are bottom left; line the symbol center up with the gearbox icon center
     local gearCenterX = self.gearIcon.x + self.gearIcon.width * 0.5
     local gearCenterY = self.gearIcon.y + self.gearIcon.height * 0.5
     local x = gearCenterX - self.parkingBrakeSectionWidth - self.parkingBrakeIconCenterX
