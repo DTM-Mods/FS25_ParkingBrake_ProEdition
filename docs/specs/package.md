@@ -11,6 +11,8 @@ and how the parking brake gets into every drivable vehicle type.
 - **PKG-004** The English description ends with the changelog of the current `<version>` (`Changelog <version>:`),
   the same lines as the top entry of PATCH_NOTES.md, which is that version; the German description ends with the
   same heading and as many lines.
+- **PKG-005** The icon `icon_ParkingBrake.dds` is a 512 x 512 px DDS in DXT1; the two BRAKE light textures are
+  144 x 160 px DDS in DXT5 (with alpha).
 
 ## Key and texts
 - **PKG-010** The action `PARKING_BRAKE_TOGGLE` is a vehicle action, bound to backslash (`KEY_backslash`) on keyboard

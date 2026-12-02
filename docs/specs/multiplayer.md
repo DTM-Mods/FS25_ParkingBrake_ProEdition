@@ -12,7 +12,8 @@ BRAKE light (LIGHT-003) only goes from the server to the clients.
   from) and sets the state on its own copy of the vehicle without sending a new event.
 - **MP-005** A client, on an event from the server, sets the state without sending anything back.
 - **MP-006** The state is only set when the vehicle is known and synchronized; an event for an unknown or not yet
-  synchronized vehicle sets no state.
+  synchronized vehicle sets no state and raises no error. The server still sends such an event from a client on to
+  the other clients (MP-004).
 - **MP-007** The event class is registered with the game's network under the name `ParkingBrakeEvent`.
 
 ## Joining players

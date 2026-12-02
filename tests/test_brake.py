@@ -98,7 +98,7 @@ def help_text_follows_the_state():
     check(g.ev("TEXTS[#TEXTS].text") == RELEASE, "BRAKE-013 registered while on, the help text is 'Release parking brake'")
     texts = g.ev("#TEXTS")
     g.run("w = newVehicle(); w:setParkingBrake(true); w:setParkingBrake(false)")
-    check(g.ev("#TEXTS") == texts, "BRAKE-013 a vehicle without the action sets no help text")
+    check(g.ev("#TEXTS") == texts, "BRAKE-013 a vehicle that never registered the action sets no help text")
 
 
 @test

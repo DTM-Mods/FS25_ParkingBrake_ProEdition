@@ -74,8 +74,20 @@ def unknown_or_unsynchronized_vehicle():
     g = new_game()
     g.run("g_server = nil; v = newVehicle(); v.synchronized = false; ParkingBrakeEvent.new(v, true):run(SERVER_CONNECTION)")
     check(g.ev("v:getIsParkingBrakeOn()") is False, "MP-006 a vehicle not yet synchronized gets no state")
-    g.run("ParkingBrakeEvent.new(nil, true):run(SERVER_CONNECTION)")
-    check(g.ev("#SERVER_CONNECTION.sent") == 0, "MP-006 an event for an unknown vehicle sets nothing and doesn't fail")
+    ok = g.ev("pcall(function() ParkingBrakeEvent.new(nil, true):run(SERVER_CONNECTION) end)")
+    check(ok is True and g.ev("#SERVER_CONNECTION.sent") == 0,
+          "MP-006 an event for an unknown vehicle sets nothing and raises no error")
+
+    g = new_game()
+    g.run("s = newVehicle(); s.synchronized = false; conn = newConnection(false); e = ParkingBrakeEvent.new(s, true)")
+    ok = g.ev("pcall(function() e:run(conn) end)")
+    check(ok is True and g.ev("s:getIsParkingBrakeOn()") is False, "MP-006 the server sets no state on an unsynchronized vehicle")
+    check(g.ev("#BROADCASTS == 1 and BROADCASTS[1].event == e and BROADCASTS[1].ignoreConnection == conn"),
+          "MP-006 MP-004 the server still sends the event on to the other clients")
+    g.run("conn2 = newConnection(false); e2 = ParkingBrakeEvent.new(nil, true)")
+    ok = g.ev("pcall(function() e2:run(conn2) end)")
+    check(ok is True and g.ev("#BROADCASTS == 2 and BROADCASTS[2].event == e2 and BROADCASTS[2].ignoreConnection == conn2"),
+          "MP-006 an event for a vehicle the server doesn't know is sent on too, without an error")
 
 
 @test
@@ -125,8 +137,10 @@ def nothing_from_client_to_server():
     g.run("c = newVehicle({isServer = false}); spec(c).isHandbrakeActive = true")
     g.run("fire(c, 'onWriteUpdateStream', 9, SERVER_CONNECTION, spec(c).dirtyFlag)")
     check(g.ev("STREAMS[9] == nil or #STREAMS[9] == 0"), "MP-021 a client writes nothing to the server")
-    g.run("s = newVehicle(); fire(s, 'onReadUpdateStream', 9, 0, newConnection(false))")
-    check(g.ev("spec(s).isHandbrakeActive") is False, "MP-021 the server reads nothing from a client")
+    g.run("STREAMS[9] = nil; streamWriteBool(9, true); streamWriteBool(9, true); s = newVehicle()")
+    ok = g.ev("pcall(function() fire(s, 'onReadUpdateStream', 9, 0, newConnection(false)) end)")
+    check(ok is True and g.ev("#STREAMS[9]") == 2 and g.ev("spec(s).isHandbrakeActive") is False,
+          "MP-021 the server reads nothing from a client")
 
 
 @test

@@ -22,7 +22,7 @@ LIGHT.
 - **BRAKE-012** Pressing the key turns the parking brake on when it is off and off when it is on.
 - **BRAKE-013** The help text of the action is "Apply parking brake" while the parking brake is off and "Release
   parking brake" while it is on. It is set when the action is registered and again on every change of the state,
-  also a change that comes from another player; a vehicle without the action changes no help text.
+  also a change that comes from another player; a vehicle that never registered the action changes no help text.
 
 ## Holding the vehicle
 - **BRAKE-020** While the parking brake is on and no AI helper drives the vehicle, the game's vehicle physics gets

@@ -1,5 +1,6 @@
 """Mod package (docs/specs/package.md, PKG): modDesc, shipped files, key and texts, the vehicle types."""
 import re
+import struct
 
 from harness import MOD_DIR, MODDESC, ROOT, SPEC_NAME, check, english_texts, new_game, test
 
@@ -53,6 +54,20 @@ def changelog_matches_patch_notes():
     tail = de.rsplit("\n\n", 1)[-1].splitlines()
     check(tail[0] == f"Changelog {version}:" and len(tail) - 1 == len(top_lines) and all(t.startswith("- ") for t in tail[1:]),
           "PKG-004 the German description ends with the changelog of the current version, one line per entry")
+
+
+def dds_header(rel):
+    header = (ROOT / rel).read_bytes()[:128]
+    height, width = struct.unpack("<II", header[12:20])
+    return header[:4], width, height, header[84:88]
+
+
+@test
+def icon_and_texture_formats():
+    check(dds_header("icon_ParkingBrake.dds") == (b"DDS ", 512, 512, b"DXT1"),
+          f"PKG-005 the icon is a 512 x 512 DDS in DXT1: {dds_header('icon_ParkingBrake.dds')}")
+    for rel in ("textures/parkingBrake_symbol.dds", "textures/parkingBrake_text.dds"):
+        check(dds_header(rel) == (b"DDS ", 144, 160, b"DXT5"), f"PKG-005 {rel} is a 144 x 160 DDS in DXT5: {dds_header(rel)}")
 
 
 @test
