@@ -270,6 +270,11 @@ function newVehicle(o)
         for k in pairs(t) do t[k] = nil end
     end
     function v:addActionEvent(t, actionName, target, callback, triggerUp, triggerDown, triggerAlways, startActive, callbackState)
+        if self.noActionEventId then
+            -- the game could not add the action (e.g. the input is not available): no id
+            table.insert(self.actionEventsAdded, {actionName = actionName})
+            return false, nil
+        end
         local id = "actionEvent" .. (#self.actionEventsAdded + 1)
         table.insert(self.actionEventsAdded, {id = id, actionName = actionName, target = target, callback = callback,
             triggerUp = triggerUp, triggerDown = triggerDown, triggerAlways = triggerAlways, startActive = startActive,

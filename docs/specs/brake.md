@@ -23,6 +23,11 @@ LIGHT.
 - **BRAKE-013** The help text of the action is "Apply parking brake" while the parking brake is off and "Release
   parking brake" while it is on. It is set when the action is registered and again on every change of the state,
   also a change that comes from another player; a vehicle that never registered the action changes no help text.
+- **BRAKE-014** When the actions are cleared (BRAKE-011) and none is added again, the vehicle forgets the old
+  action: a later change of the state, also one from another player, sets no help text until the action is
+  registered again.
+- **BRAKE-015** When the game gives no id for the action (it could not be added), neither the F1 help priority nor a
+  help text is set, now or on a later change of the state, and no error is raised.
 
 ## Holding the vehicle
 - **BRAKE-020** While the parking brake is on and no AI helper drives the vehicle, the game's vehicle physics gets

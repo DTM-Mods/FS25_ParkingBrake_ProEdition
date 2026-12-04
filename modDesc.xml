@@ -1,9 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.0.9.4</version>
+    <version>1.0.9.5</version>
     <title>
         <en>Parking Brake Pro Edition</en>
+        <de>Feststellbremse Pro Edition</de>
     </title>
     <description>
         <en><![CDATA[Description: Adds a parking brake to every drivable vehicle: while it is on, the vehicle holds with full brakes and does not drive off.
@@ -12,16 +13,30 @@ GitHub: https://github.com/DTM-Mods/FS25_ParkingBrake_ProEdition
 
 While the parking brake is on, the vehicle holds with full brakes, the throttle does nothing and cruise control is switched off. A warning blinks if you try to drive. The BRAKE light on the speedometer is lit while the parking brake is on, and also whenever the game, an AI helper or another mod holds the vehicle with the handbrake. The parking brake is saved with the vehicle and works in multiplayer. AI helpers are not held back by it.
 
-Changelog 1.0.9.4:
-- Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).]]></en>
+Changelog 1.0.9.5:
+- The key name, help texts and warning are now in German and French too, the title in German and the description in French.
+- Multiplayer: the server no longer passes on a parking brake change for a vehicle it doesn't know.
+- The F1 help text is no longer set on a key action that was already removed.]]></en>
         <de><![CDATA[Beschreibung: Fügt jedem fahrbaren Fahrzeug eine Feststellbremse hinzu: Ist sie angezogen, hält das Fahrzeug mit voller Bremskraft und fährt nicht los.
 Tastenkombinationen: Backslash (\) im Fahrzeug zieht die Feststellbremse an, noch einmal gedrückt löst sie. Controller: standardmäßig keine Belegung, unter Einstellungen > Steuerung festlegen.
 GitHub: https://github.com/DTM-Mods/FS25_ParkingBrake_ProEdition
 
 Solange die Feststellbremse angezogen ist, hält das Fahrzeug mit voller Bremskraft, das Gaspedal bewirkt nichts und der Tempomat wird ausgeschaltet. Wenn du losfahren willst, blinkt eine Warnung. Die BRAKE-Leuchte am Tacho leuchtet, solange die Feststellbremse angezogen ist, und auch immer dann, wenn das Spiel, ein KI-Helfer oder eine andere Mod das Fahrzeug mit der Handbremse hält. Die Feststellbremse wird mit dem Fahrzeug gespeichert und funktioniert im Mehrspieler. KI-Helfer werden von ihr nicht aufgehalten.
 
-Changelog 1.0.9.4:
-- Beschreibung im ModHub-Aufbau von GIANTS (Kategorie, Preis, Unterhalt bzw. Tasten oben).]]></de>
+Changelog 1.0.9.5:
+- Tastenname, Hilfetexte und Warnung gibt es jetzt auch auf Deutsch und Französisch, den Titel auf Deutsch und die Beschreibung auf Französisch.
+- Mehrspieler: Der Server gibt eine Änderung der Feststellbremse für ein Fahrzeug, das er nicht kennt, nicht mehr weiter.
+- Der F1-Hilfetext wird nicht mehr an eine bereits entfernte Tastenaktion gesetzt.]]></de>
+        <fr><![CDATA[Description : ajoute un frein de stationnement à chaque véhicule conduisible : tant qu'il est serré, le véhicule est retenu avec tous ses freins et ne démarre pas.
+Raccourcis clavier : la barre oblique inversée (\) dans un véhicule serre le frein de stationnement, une nouvelle pression le desserre. Manette : aucune touche par défaut, à définir dans Paramètres > Commandes.
+GitHub : https://github.com/DTM-Mods/FS25_ParkingBrake_ProEdition
+
+Tant que le frein de stationnement est serré, le véhicule est retenu avec tous ses freins, l'accélérateur n'a aucun effet et le régulateur de vitesse est coupé. Un avertissement clignote si vous essayez de rouler. Le voyant BRAKE du compteur s'allume tant que le frein de stationnement est serré, et aussi chaque fois que le jeu, un ouvrier ou un autre mod retient le véhicule avec le frein à main. Le frein de stationnement est sauvegardé avec le véhicule et fonctionne en multijoueur. Les ouvriers ne sont pas bloqués par lui.
+
+Changelog 1.0.9.5:
+- Le nom de la touche, les textes d'aide et l'avertissement existent maintenant aussi en allemand et en français, le titre en allemand et la description en français.
+- Multijoueur : le serveur ne transmet plus un changement du frein de stationnement pour un véhicule qu'il ne connaît pas.
+- Le texte d'aide F1 n'est plus appliqué à une action de touche déjà supprimée.]]></fr>
     </description>
     <iconFilename>icon_ParkingBrake.dds</iconFilename>
     <multiplayer supported="true" />
@@ -42,9 +57,9 @@ Changelog 1.0.9.4:
     </inputBinding>
 
     <l10n>
-        <text name="input_PARKING_BRAKE_TOGGLE"><en>Parking brake on/off</en></text>
-        <text name="action_parkingBrakeApply"><en>Apply parking brake</en></text>
-        <text name="action_parkingBrakeRelease"><en>Release parking brake</en></text>
-        <text name="warning_parkingBrakeOn"><en>Parking brake is on</en></text>
+        <text name="input_PARKING_BRAKE_TOGGLE"><en>Parking brake on/off</en><de>Feststellbremse an/aus</de><fr>Frein de stationnement serrer/desserrer</fr></text>
+        <text name="action_parkingBrakeApply"><en>Apply parking brake</en><de>Feststellbremse anziehen</de><fr>Serrer le frein de stationnement</fr></text>
+        <text name="action_parkingBrakeRelease"><en>Release parking brake</en><de>Feststellbremse lösen</de><fr>Desserrer le frein de stationnement</fr></text>
+        <text name="warning_parkingBrakeOn"><en>Parking brake is on</en><de>Feststellbremse ist angezogen</de><fr>Le frein de stationnement est serré</fr></text>
     </l10n>
 </modDesc>

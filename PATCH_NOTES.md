@@ -4,6 +4,12 @@
 
 # Patch notes
 
+## 1.0.9.5
+
+- The key name, help texts and warning are now in German and French too, the title in German and the description in French.
+- Multiplayer: the server no longer passes on a parking brake change for a vehicle it doesn't know.
+- The F1 help text is no longer set on a key action that was already removed.
+
 ## 1.0.9.4
 
 - Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).

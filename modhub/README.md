@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Parking Brake Pro Edition |
 | Title German | Feststellbremse Pro Edition |
 | Title French | Frein de stationnement Pro Edition |
-| Version | `1` `0` `9` `1` |
+| Version | `1` `0` `9` `5` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Lizard |
 | Category 1 | Gameplay |
@@ -62,4 +62,6 @@ Tant que le frein de stationnement est serré, le véhicule est retenu avec tous
 
 ## Before uploading
 
-- Translations in the mod itself: English only. The title, description, key name, help texts and the warning have no German or French.
+- Translations in the mod itself: the description, key name, help texts and the warning are in English, German and
+  French; the title in English and German. TestRunner wants every word of a title capitalized, so the French title
+  is only entered in the ModHub form.

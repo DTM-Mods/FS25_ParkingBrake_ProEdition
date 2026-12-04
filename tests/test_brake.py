@@ -102,6 +102,37 @@ def help_text_follows_the_state():
 
 
 @test
+def cleared_action_is_forgotten():
+    g = new_game()
+    g.run("v = newVehicle(); fire(v, 'onRegisterActionEvents', true, true)")
+    texts = g.ev("#TEXTS")
+    g.run("v.entered = false; fire(v, 'onRegisterActionEvents', true, true)")
+    check(g.ev("spec(v).actionEventId") is None, "BRAKE-014 clearing the actions forgets the old action id")
+    g.run("v:setParkingBrake(true)")
+    check(g.ev("#TEXTS") == texts, "BRAKE-014 a change after the actions were cleared sets no help text")
+    g.run("ParkingBrakeEvent.new(v, false):run(SERVER_CONNECTION)")
+    check(g.ev("#TEXTS") == texts, "BRAKE-014 nor does a change from another player")
+    g.run("v.entered = true; fire(v, 'onRegisterActionEvents', true, true); ae = v.actionEventsAdded[#v.actionEventsAdded]")
+    g.run("v:setParkingBrake(true)")
+    check(g.ev("TEXTS[#TEXTS].id == ae.id") and g.ev("TEXTS[#TEXTS].text") == RELEASE,
+          "BRAKE-014 once registered again, the help text follows the state")
+    g.run("v = newVehicle(); fire(v, 'onRegisterActionEvents', true, true); fire(v, 'onRegisterActionEvents', true, false)")
+    check(g.ev("spec(v).actionEventId") is None, "BRAKE-014 also when the vehicle is no longer active for input")
+
+
+@test
+def no_action_id_sets_nothing():
+    g = new_game()
+    g.run("v = newVehicle(); v.noActionEventId = true")
+    ok = g.ev("pcall(function() fire(v, 'onRegisterActionEvents', true, true) end)")
+    check(ok is True and g.ev("#v.actionEventsAdded") == 1, "BRAKE-015 the action was tried and raised no error")
+    check(g.ev("#PRIORITIES") == 0, "BRAKE-015 no F1 help priority without an action id")
+    check(g.ev("#TEXTS") == 0, "BRAKE-015 no help text without an action id")
+    g.run("v:setParkingBrake(true)")
+    check(g.ev("#TEXTS") == 0, "BRAKE-015 a later change of the state sets no help text either")
+
+
+@test
 def holds_the_vehicle():
     g = new_game()
     g.run("v = newVehicle(); v:setParkingBrake(true)")

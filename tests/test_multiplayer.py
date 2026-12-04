@@ -83,11 +83,11 @@ def unknown_or_unsynchronized_vehicle():
     ok = g.ev("pcall(function() e:run(conn) end)")
     check(ok is True and g.ev("s:getIsParkingBrakeOn()") is False, "MP-006 the server sets no state on an unsynchronized vehicle")
     check(g.ev("#BROADCASTS == 1 and BROADCASTS[1].event == e and BROADCASTS[1].ignoreConnection == conn"),
-          "MP-006 MP-004 the server still sends the event on to the other clients")
+          "MP-008 MP-004 an event for a vehicle the server knows but that isn't synchronized is still sent on")
     g.run("conn2 = newConnection(false); e2 = ParkingBrakeEvent.new(nil, true)")
     ok = g.ev("pcall(function() e2:run(conn2) end)")
-    check(ok is True and g.ev("#BROADCASTS == 2 and BROADCASTS[2].event == e2 and BROADCASTS[2].ignoreConnection == conn2"),
-          "MP-006 an event for a vehicle the server doesn't know is sent on too, without an error")
+    check(ok is True, "MP-006 an event for a vehicle the server doesn't know raises no error")
+    check(g.ev("#BROADCASTS") == 1, "MP-008 an event for a vehicle the server doesn't know is not sent on")
 
 
 @test

@@ -9,10 +9,11 @@ and how the parking brake gets into every drivable vehicle type.
   `scripts/ParkingBrake.lua` is loaded by the game as the specialization's script, not by modDesc.
 - **PKG-003** Every file the mod loads ships with it: the three scripts, the two BRAKE light textures and the icon.
 - **PKG-004** The English description ends with the changelog of the current `<version>` (`Changelog <version>:`),
-  the same lines as the top entry of PATCH_NOTES.md, which is that version; the German description ends with the
-  same heading and as many lines.
+  the same lines as the top entry of PATCH_NOTES.md, which is that version; the German and French descriptions end
+  with the same heading and as many lines.
 - **PKG-005** The icon `icon_ParkingBrake.dds` is a 512 x 512 px DDS in DXT1; the two BRAKE light textures are
   144 x 160 px DDS in DXT5 (with alpha).
+- **PKG-006** The ModHub upload notes (`modhub/README.md`) give the current `<version>` of modDesc.xml.
 
 ## Key and texts
 - **PKG-010** The action `PARKING_BRAKE_TOGGLE` is a vehicle action, bound to backslash (`KEY_backslash`) on keyboard
@@ -21,6 +22,12 @@ and how the parking brake gets into every drivable vehicle type.
   binding.
 - **PKG-012** The English texts: the key in the controls menu "Parking brake on/off", the help texts "Apply parking
   brake" and "Release parking brake", the warning "Parking brake is on". Every text key the scripts use is defined.
+- **PKG-013** The same four texts in German ("Feststellbremse an/aus", "Feststellbremse anziehen", "Feststellbremse
+  lösen", "Feststellbremse ist angezogen") and French ("Frein de stationnement serrer/desserrer", "Serrer le frein de
+  stationnement", "Desserrer le frein de stationnement", "Le frein de stationnement est serré"), and the title in
+  German ("Feststellbremse Pro Edition"), as on the ModHub page. modDesc has no French title (GIANTS TestRunner wants
+  every word of a title capitalized); the French title is only entered in the ModHub form.
+  The French description is the one on the ModHub page, followed by its changelog (PKG-004).
 
 ## Vehicle types
 - **PKG-020** Loading the mod adds the specialization `parkingBrake` (class `ParkingBrake`, file

@@ -50,10 +50,12 @@ def changelog_matches_patch_notes():
     en = MODDESC.findtext("description/en").strip()
     check(en.endswith(f"Changelog {version}:\n" + "\n".join(top_lines)),
           "PKG-004 the English description ends with the changelog of the current version, as in PATCH_NOTES.md")
-    de = MODDESC.findtext("description/de").strip()
-    tail = de.rsplit("\n\n", 1)[-1].splitlines()
-    check(tail[0] == f"Changelog {version}:" and len(tail) - 1 == len(top_lines) and all(t.startswith("- ") for t in tail[1:]),
-          "PKG-004 the German description ends with the changelog of the current version, one line per entry")
+    for lang, name in (("de", "German"), ("fr", "French")):
+        text = (MODDESC.findtext(f"description/{lang}") or "").strip()
+        tail = text.rsplit("\n\n", 1)[-1].splitlines()
+        check(tail[0] == f"Changelog {version}:" and len(tail) - 1 == len(top_lines)
+              and all(t.startswith("- ") for t in tail[1:]),
+              f"PKG-004 the {name} description ends with the changelog of the current version, one line per entry")
 
 
 def dds_header(rel):
@@ -68,6 +70,15 @@ def icon_and_texture_formats():
           f"PKG-005 the icon is a 512 x 512 DDS in DXT1: {dds_header('icon_ParkingBrake.dds')}")
     for rel in ("textures/parkingBrake_symbol.dds", "textures/parkingBrake_text.dds"):
         check(dds_header(rel) == (b"DDS ", 144, 160, b"DXT5"), f"PKG-005 {rel} is a 144 x 160 DDS in DXT5: {dds_header(rel)}")
+
+
+@test
+def modhub_notes_give_the_version():
+    version = MODDESC.findtext("version")
+    notes = (ROOT / "modhub" / "README.md").read_text(encoding="utf-8")
+    m = re.search(r"^\| Version \| (.+?) \|$", notes, re.M)
+    shown = m and ".".join(re.findall(r"`(\d+)`", m.group(1)))
+    check(shown == version, f"PKG-006 modhub/README.md gives the current version {version}: {shown}")
 
 
 @test
@@ -119,6 +130,34 @@ def english_texts_and_keys():
     g.run("v = newVehicle(); fire(v, 'onRegisterActionEvents', true, true); v:setParkingBrake(true); "
           "v.spec_drivable.axisForward = 1; fire(v, 'onUpdate', 16, true, true, false)")
     check(g.ev("#MISSING_TEXTS") == 0, "PKG-012 no text is missing in use")
+
+
+@test
+def german_and_french_texts():
+    expected = {
+        "de": {
+            "input_PARKING_BRAKE_TOGGLE": "Feststellbremse an/aus",
+            "action_parkingBrakeApply": "Feststellbremse anziehen",
+            "action_parkingBrakeRelease": "Feststellbremse lösen",
+            "warning_parkingBrakeOn": "Feststellbremse ist angezogen",
+        },
+        "fr": {
+            "input_PARKING_BRAKE_TOGGLE": "Frein de stationnement serrer/desserrer",
+            "action_parkingBrakeApply": "Serrer le frein de stationnement",
+            "action_parkingBrakeRelease": "Desserrer le frein de stationnement",
+            "warning_parkingBrakeOn": "Le frein de stationnement est serré",
+        },
+    }
+    for lang, want in expected.items():
+        texts = {t.get("name"): t.findtext(lang) for t in MODDESC.find("l10n")}
+        check(texts == want, f"PKG-013 the {lang} texts: {texts}")
+    check(MODDESC.findtext("title/de") == "Feststellbremse Pro Edition", "PKG-013 the German title")
+    check(MODDESC.find("title/fr") is None, "PKG-013 no French title in modDesc (TestRunner: every title word capitalized)")
+    notes = (ROOT / "modhub" / "README.md").read_text(encoding="utf-8")
+    check("| Title German | Feststellbremse Pro Edition |" in notes, "PKG-013 the German title matches the ModHub page")
+    page_fr = re.search(r"## Description French\n```text\n(.*?)\n```", notes, re.S).group(1).strip()
+    fr = MODDESC.findtext("description/fr").strip()
+    check(fr.startswith(page_fr + "\n\nChangelog "), "PKG-013 the French description is the ModHub page's, then its changelog")
 
 
 @test

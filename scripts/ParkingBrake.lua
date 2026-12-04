@@ -164,6 +164,8 @@ function ParkingBrake:onRegisterActionEvents(isActiveForInput, isActiveForInputI
     if self.isClient then
         local spec = self[ParkingBrake.SPEC_TABLE_NAME]
         self:clearActionEventsTable(spec.actionEvents)
+        -- the cleared action is gone; a later state change must not set a help text on it
+        spec.actionEventId = nil
 
         local entered = true
         if self.getIsEntered ~= nil then
@@ -173,8 +175,10 @@ function ParkingBrake:onRegisterActionEvents(isActiveForInput, isActiveForInputI
         if isActiveForInputIgnoreSelection and entered then
             local _, actionEventId = self:addActionEvent(spec.actionEvents, InputAction.PARKING_BRAKE_TOGGLE, self, ParkingBrake.actionEventToggle, false, true, false, true, nil)
             spec.actionEventId = actionEventId
-            g_inputBinding:setActionEventTextPriority(actionEventId, GS_PRIO_HIGH)
-            ParkingBrake.updateActionText(self)
+            if actionEventId ~= nil then
+                g_inputBinding:setActionEventTextPriority(actionEventId, GS_PRIO_HIGH)
+                ParkingBrake.updateActionText(self)
+            end
         end
     end
 end
@@ -220,7 +224,8 @@ function ParkingBrakeEvent:writeStream(streamId, connection)
 end
 
 function ParkingBrakeEvent:run(connection)
-    if not connection:getIsServer() then
+    -- the server sends a client's change on to the others, but only for a vehicle it knows
+    if not connection:getIsServer() and self.vehicle ~= nil then
         g_server:broadcastEvent(self, false, connection, self.vehicle)
     end
 
