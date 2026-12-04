@@ -25,7 +25,7 @@ and how the parking brake gets into every drivable vehicle type.
 - **PKG-013** The same four texts in German ("Feststellbremse an/aus", "Feststellbremse anziehen", "Feststellbremse
   lösen", "Feststellbremse ist angezogen") and French ("Frein de stationnement serrer/desserrer", "Serrer le frein de
   stationnement", "Desserrer le frein de stationnement", "Le frein de stationnement est serré"), and the title in
-  German ("Feststellbremse Pro Edition"), as on the ModHub page. modDesc has no French title (GIANTS TestRunner wants
+  German ("Feststellbremse Pro Edition", the same as the German title in the ModHub notes). modDesc has no French title (GIANTS TestRunner wants
   every word of a title capitalized); the French title is only entered in the ModHub form.
   The French description is the one on the ModHub page, followed by its changelog (PKG-004).
 
